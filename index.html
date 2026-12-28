@@ -2,33 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CleanTrack</title>
-<meta name="claude:search" content="CleanTrack, a garbage collection monitoring and waste reporting website for a barangay. Residents check pickup days, report waste problems with a photo and location, and track each report. Officials review reports and manage schedules, and collectors update their routes. Green, with a row of seven bins that shows the week's collection days.">
-<meta name="description" content="Check garbage collection days, report waste problems and track your reports.">
+<meta name="description" content="Check garbage collection days, report waste problems and follow your reports.">
 <meta name="theme-color" content="#00491c">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="CleanTrack">
+<link rel="manifest" href="app-user.json">
+<link rel="icon" href="icon-user.png">
+<link rel="apple-touch-icon" href="icon-user.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-app="user">
 <a class="skip" href="#main">Skip to content</a>
-
-<div id="demo-bar" hidden></div>
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="#dashboard"><img src="icon.png" alt="" width="40" height="40"><span>CleanTrack</span></a>
+    <a class="brand" href="index.html"><img src="icon-user.png" alt="" width="40" height="40"><span>CleanTrack</span></a>
     <nav class="main-nav" id="nav" aria-label="Main"></nav>
     <div class="top-actions" id="actions"></div>
   </div>
 </header>
 
-<main id="main" tabindex="-1"><p class="wrap loading">Loading CleanTrack…</p></main>
+<main id="main" tabindex="-1"><p class="wrap loading">Loading…</p></main>
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <img src="logo.png" alt="CleanTrack" width="150" height="139">
+    <img src="logo.png" alt="CleanTrack" width="320" height="296">
     <div>
       <p>A garbage collection monitoring and waste reporting system for <span id="foot-place"></span>.</p>
       <p>Student start-up project by Gorgonio, Ponce and Broca, St. Francis Xavier College. This is a prototype, not an official government service.</p>
@@ -41,9 +40,9 @@
 
 <script src="config.js"></script>
 <script src="supabase.js"></script>
-<script src="data-demo.js"></script>
 <script src="data-supabase.js"></script>
+<script src="common.js"></script>
 <script src="guide.js"></script>
-<script src="app.js"></script>
+<script src="user.js"></script>
 </body>
 </html>

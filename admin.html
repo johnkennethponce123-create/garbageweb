@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CleanTrack Admin</title>
+<meta name="description" content="For barangay officials and garbage collectors.">
+<meta name="theme-color" content="#00491c">
+<meta name="apple-mobile-web-app-title" content="CleanTrack Admin">
+<link rel="manifest" href="app-admin.json">
+<link rel="icon" href="icon-admin.png">
+<link rel="apple-touch-icon" href="icon-admin.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-app="admin">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="admin.html"><img src="icon-user.png" alt="" width="40" height="40"><span>CleanTrack<small>Admin</small></span></a>
+    <nav class="main-nav" id="nav" aria-label="Main"></nav>
+    <div class="top-actions" id="actions"></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><p class="wrap loading">Loading…</p></main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <img src="logo.png" alt="CleanTrack" width="320" height="296">
+    <div>
+      <p>A garbage collection monitoring and waste reporting system for <span id="foot-place"></span>.</p>
+      <p>Student start-up project by Gorgonio, Ponce and Broca, St. Francis Xavier College. This is a prototype, not an official government service.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="data-supabase.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -2,72 +2,47 @@
 
 A garbage collection monitoring and waste reporting system for one barangay. Student start-up project by Gorgonio, Ponce and Broca, St. Francis Xavier College.
 
-Built with HTML, CSS and JavaScript. The database, accounts and photo storage run on Supabase, and the site is hosted on GitHub Pages. There is nothing to install or build.
+Built with HTML, CSS and JavaScript. The database, accounts and photo storage run on Supabase. There is nothing to install or build, so it works on Vercel or GitHub Pages as it is.
 
-## What each person can do
+## Two sites, one database
 
-| Person | Can do |
-| --- | --- |
-| Visitor | See schedules, announcements and report totals, use the segregation guide, check a report by its code |
-| Resident | Send reports with a photo and location, follow their own reports, get notifications |
-| Collector | See assigned routes, mark today's as On the way, Collected or Not collected |
-| Official | Review reports and update their status, manage schedules, areas, announcements and roles |
+| Site | Address | Who | What they see |
+| --- | --- | --- | --- |
+| User site | `/` | Residents | Schedules, announcements and only their own reports |
+| Admin site | `/admin.html` | Officials | Every user, every report, the schedule, announcements and roles |
+| Admin site | `/admin.html` | Collectors | Their assigned routes |
 
-## Try the demo
-
-Open `index.html` in a browser. While `config.js` has no keys, the site uses sample data that stays in your browser. Use "View as" at the top to switch between people.
+The rules in `schema.sql` make the database itself enforce this.
 
 ## Set it up
 
-You need a laptop, a free Supabase account and a free GitHub account.
-
-### Part 1: Supabase
-
-1. Create a new project. Save the database password privately. Leave the Data API turned on.
-2. Open SQL Editor, paste all of `schema.sql`, press Run. If Supabase warns about a destructive operation, confirm it: the file keeps your data.
-3. In a new query, paste all of `seed.sql` and press Run. This adds sample puroks, schedules and reports.
-4. Open Authentication > Sign In / Providers > Email, turn off **Confirm email** and save. The built-in email sender cannot reach residents.
-5. Press Connect and copy the Project URL. Open Settings > API Keys and copy the **Publishable** key.
-6. Put both in `config.js`, with your barangay's name. Never put the secret key there.
-
-### Part 2: GitHub
-
-1. Create a new **public** repository named `cleantrack`.
-2. Choose "uploading an existing file" and drag in all the files from this folder, not the folder itself. Commit.
-3. Open Settings > Pages. Source: Deploy from a branch. Branch: `main`, folder `/ (root)`. Save.
-4. After up to 10 minutes the site is at `https://YOUR-USERNAME.github.io/cleantrack/`.
-
-### Part 3: First official
-
-1. Sign up on your live site.
-2. Run this in the Supabase SQL Editor with your own email in lowercase, then refresh the site:
+1. In Supabase, open SQL Editor, paste all of `schema.sql` and press Run. If you used the first version, this also upgrades it and removes the sample records.
+2. In Supabase, open Authentication > Sign In / Providers > Email and turn off **Confirm email**.
+3. Fill in `config.js` with your Project URL, publishable key and barangay name. Never use the secret key.
+4. Upload all files to the top level of a GitHub repository.
+5. In Vercel, press Add New > Project, import the repository, set Framework Preset to **Other** and press Deploy.
+6. Create your own account on the site, then run this in the SQL Editor with your email in lowercase:
 
 ```sql
 update public.profiles set role = 'official'
 where email = 'your-email@example.com';
 ```
 
-Officials can give everyone else their role under Officials > People.
+7. Open `/admin.html`, add your areas, then add the collection days.
 
 ## Files
 
 | File | What it is for |
 | --- | --- |
 | `config.js` | Your settings. The only file you must edit |
-| `index.html` | The page frame |
+| `index.html`, `user.js` | The user site |
+| `admin.html`, `admin.js` | The admin site |
+| `common.js` | Shared by both: log in, forms, dialogs, account, notifications |
 | `style.css` | Colors, type and layout |
-| `app.js` | Every page and what the buttons do |
 | `guide.js` | Text of the segregation guide |
 | `data-supabase.js` | Reads and saves data in Supabase |
-| `data-demo.js` | Sample data for the demo |
 | `schema.sql` | Tables, security rules and photo storage |
-| `seed.sql` | Sample data for Supabase |
-| `supabase.js` | Supabase's own library, version 2.121.0 (MIT license). Do not edit |
-| `font.woff2` | Atkinson Hyperlegible Next, a typeface made for easy reading (SIL Open Font License) |
-| `logo.png`, `icon.png` | CleanTrack logo |
-
-## Good to know
-
-- Supabase may pause a free project after about a week of low activity. Open it before a presentation.
-- Remove the sample reports before real use: `delete from public.reports where is_sample;`
-- Reports are private to the sender and the officials. Anyone with a report code sees its type, area and progress only.
+| `supabase.js` | Supabase's own library (MIT license). Do not edit |
+| `app-user.json`, `app-admin.json` | Name and icon when added to a phone's home screen |
+| `font.woff2` | Atkinson Hyperlegible Next, made for easy reading (SIL Open Font License) |
+| `logo.png`, `icon-user.png`, `icon-admin.png` | Logo and icons |

@@ -1,0 +1,23 @@
+{
+  "id": "user",
+  "name": "CleanTrack",
+  "short_name": "CleanTrack",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00491c",
+  "icons": [
+    {
+      "src": "icon-user.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-user.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
